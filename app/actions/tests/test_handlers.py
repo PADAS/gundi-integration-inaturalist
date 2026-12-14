@@ -2283,3 +2283,9 @@ async def test_an_update_reuses_the_row_and_payload_from_the_sort(mocker):
     assert len(row_reads) == 1  # read once, in the sort; the state save reuses it
     assert update.call_args.kwargs["event"] == {"event_details": {"inat_id": "1"}}
     assert store["1"][STATE_SENT_HASH_KEY] == _payload_hash({"event_details": {"inat_id": "1"}})
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Community science observations, with optional photos."
